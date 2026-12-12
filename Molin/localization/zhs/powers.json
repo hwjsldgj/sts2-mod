@@ -1,4 +1,8 @@
 {
   "MOLIN_POWER_MOLIN_COIN.title": "硬币",
-  "MOLIN_POWER_MOLIN_COIN.description": "回合开始时层数 -1。敌人回合结束时，若层数为 [blue]1[/blue]，对所有敌人造成此能力存在期间你打出的攻击牌造成的伤害总和。"
+  "MOLIN_POWER_MOLIN_COIN.description": "回合开始时层数 -1。敌人回合结束时，若层数为 [blue]1[/blue]，对所有敌人造成此能力存在期间你打出的攻击牌造成的伤害总和。",
+  "MOLIN_POWER_MOLIN_BULLET_STRENGTH.title": "子弹（强度）",
+  "MOLIN_POWER_MOLIN_BULLET_STRENGTH.description": "你造成的伤害增加，增加的点数等于本能力层数。",
+  "MOLIN_POWER_MOLIN_BULLET_STACKS.title": "子弹（层数）",
+  "MOLIN_POWER_MOLIN_BULLET_STACKS.description": "每打出一张攻击牌，层数 -1。层数归 0 时，本能力与「子弹（强度）」一起被清除。"
 }

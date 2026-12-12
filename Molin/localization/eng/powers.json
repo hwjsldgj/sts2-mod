@@ -1,4 +1,8 @@
 {
   "MOLIN_POWER_MOLIN_COIN.title": "Coin",
-  "MOLIN_POWER_MOLIN_COIN.description": "At the start of your turn, lose 1 stack. At the end of the enemy turn, if you have [blue]1[/blue] stack, deal the total damage of the Attack cards you played while this power was active to all enemies."
+  "MOLIN_POWER_MOLIN_COIN.description": "At the start of your turn, lose 1 stack. At the end of the enemy turn, if you have [blue]1[/blue] stack, deal the total damage of the Attack cards you played while this power was active to all enemies.",
+  "MOLIN_POWER_MOLIN_BULLET_STRENGTH.title": "Bullet (Strength)",
+  "MOLIN_POWER_MOLIN_BULLET_STRENGTH.description": "The damage you deal is increased by this power's stacks.",
+  "MOLIN_POWER_MOLIN_BULLET_STACKS.title": "Bullet (Stacks)",
+  "MOLIN_POWER_MOLIN_BULLET_STACKS.description": "After you play an Attack card, lose 1 stack. When the stacks reach 0, this power and Bullet (Strength) are both removed."
 }

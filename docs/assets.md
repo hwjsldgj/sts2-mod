@@ -37,6 +37,8 @@
 | 文件 | 用途 |
 |---|---|
 | `Molin/images/powers/MolinCoin.png` | 硬币图标 |
+| `Molin/images/powers/MolinBulletStrength.png` | 子弹（强度）图标（待提供） |
+| `Molin/images/powers/MolinBulletStacks.png` | 子弹（层数）图标（待提供） |
 
 ## 音频
 

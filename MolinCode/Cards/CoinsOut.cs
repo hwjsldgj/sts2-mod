@@ -28,7 +28,7 @@ public sealed class CoinsOut : ModCardTemplate
     // 是否在卡牌图鉴中显示。
     private const bool ShowInCardLibrary = true;
     // 获得硬币的层数。
-    private const decimal CoinAmount = 1m;
+    private const decimal CoinAmount = 2m;
 
     // 这张牌会给自己格挡。
     public override bool GainsBlock => true;
@@ -55,6 +55,8 @@ public sealed class CoinsOut : ModCardTemplate
     {
         await CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay);
         await PowerCmd.Apply<MolinCoin>(choiceContext, Owner.Creature, DynamicVars["Power"].BaseValue, Owner.Creature, this, false);
+        await PowerCmd.Apply<MolinBulletStacks>(choiceContext, Owner.Creature, DynamicVars["Power"].BaseValue, Owner.Creature, this, false);
+        await PowerCmd.Apply<MolinBulletStrength>(choiceContext, Owner.Creature, DynamicVars["Power"].BaseValue, Owner.Creature, this, false);
     }
 
     // 升级后的效果逻辑，留给你自己填。

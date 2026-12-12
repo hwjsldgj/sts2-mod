@@ -102,6 +102,11 @@ public override CardAssetProfile AssetProfile => new(
 
 **本地化 key 由 RitsuLib 根据"模组ID + 内容类型 + 类名"自动生成**，所以会出现 `MOLIN_CARD_MOLIN_DEFEND` 这样的双重前缀（模组名 `Molin` + 类名 `MolinDefend`）。这是正常的，不要手动改短。
 
+文本风格约定：
+
+- 文本里引用能力名一律不加括号，写「子弹层数」「子弹强度」，不写「子弹（层数）」。
+- 「层数」「强度」这类词连它后面的数值一起标蓝，例如「获得子弹[blue]层数 {Stacks:diff()}[/blue]」。
+
 ## 命名
 
 - 类/方法/属性/常量：PascalCase

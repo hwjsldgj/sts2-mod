@@ -7,11 +7,14 @@
   "MOLIN_CARD_MOLIN_DEFEND.smartDescription": "获得 {Block:diff()} 点格挡",
   "MOLIN_CARD_COINS_OUT.title": "预备",
   "MOLIN_CARD_COINS_OUT.description": "获得 {Block:diff()} 点格挡。获得{Power:diff()}层硬币",
-  "MOLIN_CARD_COINS_OUT.smartDescription": "获得 {Block:diff()} 点格挡。获得{Power:diff()}层硬币",
+  "MOLIN_CARD_COINS_OUT.smartDescription": "获得 {Block:diff()} 点格挡。获得{Power:diff()}层硬币\n获得{Power:diff()}子弹强度和层数",
   "MOLIN_CARD_BLUE_R.title": "贯穿",
   "MOLIN_CARD_BLUE_R.description": "造成 {Damage:diff()} 点伤害3次",
   "MOLIN_CARD_BLUE_R.smartDescription": "造成 {Damage:diff()} 点伤害3次",
   "MOLIN_CARD_CB.title": "兑现",
   "MOLIN_CARD_CB.description": "造成 {Damage:diff()} 点伤害。若你拥有硬币，将其层数设为 {Power:diff()}，\n并抽取等同于减少层数的牌。",
-  "MOLIN_CARD_CB.smartDescription": "造成 {Damage:diff()} 点伤害。若你拥有硬币，将其层数设为 {Power:diff()}，\n并抽取等同于减少层数的牌。"
+  "MOLIN_CARD_CB.smartDescription": "造成 {Damage:diff()} 点伤害。若你拥有硬币，将其层数设为 {Power:diff()}，\n并抽取等同于减少层数的牌。",
+  "MOLIN_CARD_RELOAD.title": "装填",
+  "MOLIN_CARD_RELOAD.description": "抽到时：获得子弹[blue]层数 {Stacks:diff()}[/blue]、子弹[blue]强度 {BulletStrength:diff()}[/blue]。",
+  "MOLIN_CARD_RELOAD.smartDescription": "抽到时：获得子弹[blue]层数 {Stacks:diff()}[/blue]、子弹[blue]强度 {BulletStrength:diff()}[/blue]。"
 }

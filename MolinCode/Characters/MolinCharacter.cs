@@ -11,6 +11,7 @@ namespace Molin.Characters;
 public sealed class MolinCharacter : ModCharacterTemplate<MolinCardPool, MolinRelicPool, MolinPotionPool>
 {
     public static readonly Color ThemeColor = new(0.10f, 0.36f, 0.20f);
+    public static readonly Color EnergyOutlineTint = new(0.04f, 0.14f, 0.08f);
 
     private const string SceneRoot = $"{Entry.ResPath}/scenes/characters";
     private const string ImageRoot = $"{Entry.ResPath}/images/characters";
@@ -23,11 +24,11 @@ public sealed class MolinCharacter : ModCharacterTemplate<MolinCardPool, MolinRe
     // 角色名称颜色。
     public override Color NameColor => ThemeColor;
     // 能量图标轮廓颜色。
-    public override Color EnergyLabelOutlineColor => new(0.04f, 0.14f, 0.08f);
+    public override Color EnergyLabelOutlineColor => EnergyOutlineTint;
     // 地图绘制颜色。
     public override Color MapDrawingColor => ThemeColor;
 
-    // 人物性别（男女中立）。
+    // 人物性别（男性）。
     public override CharacterGender Gender => CharacterGender.Masculine;
 
     // 初始血量和金币。

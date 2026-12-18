@@ -5,7 +5,7 @@ namespace Molin.Characters;
 
 public sealed class MolinRelicPool : TypeListRelicPoolModel
 {
-    public override string EnergyColorName => "Molin";
+    public override string EnergyColorName => Entry.ModId;
     public override Color LabOutlineColor => MolinCharacter.ThemeColor;
 
     // 遗物实验室和文本也会读取池子的能量图标路径。

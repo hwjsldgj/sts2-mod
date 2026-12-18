@@ -14,12 +14,7 @@
 | 遗物池 | `TypeListRelicPoolModel` | 由角色泛型参数引用 |
 | 药水池 | `TypeListPotionPoolModel` | 由角色泛型参数引用 |
 
-初始内容：
-
-```csharp
-[RegisterCharacterStarterCard(typeof(MolinCharacter), 4)]
-[RegisterCharacterStarterRelic(typeof(MolinCharacter))]
-```
+初始内容：`MolinStrike` 4 张、`MolinDefend` 5 张，均使用 `[RegisterCharacterStarterCard(typeof(MolinCharacter), 数量)]`；初始遗物使用 `[RegisterCharacterStarterRelic(typeof(MolinCharacter))]`。
 
 ## 入口
 
@@ -170,7 +165,7 @@ public override async Task AfterPlayerTurnStart(
 - 遗物：`MOLIN_RELIC_<类名大写>.title` / `.description` / `.flavor`
 - 能力：`MOLIN_POWER_<类名大写>.title` / `.description`
 - 角色：`MOLIN_CHARACTER_<类名大写>.<字段名>`
-- 远古对话：`<远古名>.talk.MOLIN_CHARACTER_<类名大写>.<序号>.<char|next|ancient>`
+- 远古对话：`<远古名>.talk.MOLIN_CHARACTER_<类名大写>.<对话序号>-<行序号>.<char|next|ancient>`，例如 `NEOW.talk.MOLIN_CHARACTER_MOLIN_CHARACTER.0-0.char`
 
 key 由 RitsuLib 根据“模组 ID + 内容类型 + 类名”生成，因此会出现 `MOLIN_CARD_MOLIN_DEFEND` 这类双前缀，不要手动改短。本地化文件清单见 `docs/assets.md`。
 

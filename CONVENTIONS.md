@@ -1,44 +1,30 @@
 # 命名与编码规范
 
-## 命名
+## C# 命名
 
-- 类、方法、属性：PascalCase
+- 类、方法、属性、常量：PascalCase
 - 私有字段：`_camelCase`
 - 局部变量、参数：camelCase
 - 接口：`I` 前缀
 - 异步方法：`Async` 后缀
-- 常量：PascalCase
+- 枚举与枚举值：PascalCase；枚举值不使用匈牙利前缀
 
-## 引用
+## 文件与内容命名
 
-- 游戏 API 通过 `Sts2DataDir` 下的 DLL 引用
-- 模组框架的编译引用走本机 RitsuLib 安装目录（`local.props` 的 `RitsuLibDir`）；NuGet 包 `STS2.RitsuLib` 只用于本机部署与清单版本同步
-- 不新增第三方依赖，除非两人同意
+- C# 文件名为类名，例如 `MolinCode/Cards/MolinStrike.cs` 对应 `MolinStrike`。
+- 图片文件名为类名，例如 `Molin/images/cards/MolinStrike.png`。
+- 本地化 key 由 RitsuLib 自动生成，类名决定 key 的 ID 部分；不要手动缩短或改写双前缀。
+- 中英文文件使用相同文件名，分别放在 `Molin/localization/zhs/` 与 `Molin/localization/eng/`；内容变更时同时维护中英文。
+- 文件放置与目录职责见 `ARCHITECTURE.md`；资源清单见 `docs/assets.md`。
 
-## 目录职责
+## 编码与格式
 
-- `MolinCode/Entry.cs` — Mod 入口，全局常量和日志
-- `MolinCode/Cards/` — 卡牌类
-- `MolinCode/Characters/` — 角色、卡池、遗物池、药水池
-- `MolinCode/Powers/` — 能力类
-- `MolinCode/Relics/` — 遗物类
-- `Molin/` — Godot 资源
+- 文本文件使用 UTF-8，无 BOM。
+- 换行符使用 LF，文件末尾保留换行。
+- 缩进使用 4 个空格，不使用制表符。
+- 行尾不保留多余空格。
+- C# 代码遵循 `.editorconfig`；规则冲突时以 `.editorconfig` 为准。
 
-## 编码
+## 依赖
 
-- 所有文本文件 UTF-8，无 BOM
-- 换行符 LF（由 `.gitattributes` 强制）
-
-## AI 辅助
-
-- 项目重度使用 AI 辅助开发，两人均如此
-- AI 生成的代码可直接提交，提交者需理解其逻辑
-- 涉及游戏核心行为、破坏性变更、跨模块重构时需人工复核
-- 提示 AI 时优先给相关文件或 git diff，不必每次整库喂入
-- 禁止在 CI 中调用 AI
-
-## 禁止
-
-- 不使用 sed 全局替换标识符
-- 不修改 `Molin/` 下的原始资源文件
-- 不一次性重构全项目
+- 新增第三方依赖需两人确认必要性、版本与部署方式。

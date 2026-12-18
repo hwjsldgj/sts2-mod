@@ -1,6 +1,6 @@
 # 接口速查
 
-适用于当前工程的游戏 API `0.111.0` 与 RitsuLib `0.6.3`。不确定的枚举、签名或行为，先读同类代码、查 `%USERPROFILE%\.nuget\packages\sts2.ritsulib\0.6.3\lib\net9.0\*.xml`，或反射 `sts2.dll` 确认。
+当前工程的游戏与 RitsuLib API 速查。不确定的枚举、签名或行为，先读同类代码、查 `<用户目录>\.nuget\packages\sts2.ritsulib\0.6.3\lib\net9.0\*.xml`，或反射 `sts2.dll` 确认；版本约束见文末。
 
 ## 基类与注册
 
@@ -23,35 +23,18 @@
 
 ## 入口
 
-```csharp
-[ModInitializer(nameof(Initialize))]
-public partial class Entry
-{
-    public const string ModId = "Molin";
-    public const string ResPath = $"res://{ModId}";
-    public static Logger Logger { get; } = new(ModId, LogType.Generic);
+`[ModInitializer(nameof(Initialize))]` 标记入口；`Entry.ModId` 与 `Molin.json` 的 `id` 一致，`ResPath` 为 `res://Molin`。初始化顺序与注册流程见 `ARCHITECTURE.md`。
 
-    public static void Initialize()
-    {
-        var assembly = Assembly.GetExecutingAssembly();
-        RitsuLibFramework.EnsureGodotScriptsRegistered(assembly, Logger);
-        ModTypeDiscoveryHub.RegisterModAssembly(ModId, assembly);
-    }
-}
-```
+## AssetProfile
 
-`EnsureGodotScriptsRegistered` 与 `RegisterModAssembly` 都必须保留：前者注册 Godot 脚本类型，后者扫描内容特性。
+| 内容 | 类型 |
+|---|---|
+| 卡牌 | `CardAssetProfile(PortraitPath)` |
+| 遗物 | `RelicAssetProfile(IconPath, IconOutlinePath, BigIconPath)` |
+| 能力 | `PowerAssetProfile(IconPath, BigIconPath)` |
+| 角色 | `CharacterAssetProfile(Scenes: CharacterSceneAssetSet(...))` |
 
-## 资源路径
-
-```csharp
-public override CardAssetProfile AssetProfile => new(
-    PortraitPath: $"{Entry.ResPath}/images/cards/{GetType().Name}.png");
-```
-
-- `Entry.ResPath` 固定为 `res://Molin`。
-- 资源目录名必须与 `Molin.json` 的 `id` 一致。
-- 图片文件按类名命名，新增内容时同步在 `docs/assets.md` 登记。
+路径统一使用 `Entry.ResPath`；文件命名与目录规则见 `CONVENTIONS.md`，资源清单见 `docs/assets.md`。
 
 ## 常用命名空间
 
@@ -189,7 +172,7 @@ public override async Task AfterPlayerTurnStart(
 - 角色：`MOLIN_CHARACTER_<类名大写>.<字段名>`
 - 远古对话：`<远古名>.talk.MOLIN_CHARACTER_<类名大写>.<序号>.<char|next|ancient>`
 
-卡牌、遗物、能力文本分别写在 `Molin/localization/<语言>/cards.json`、`relics.json`、`powers.json`；中英文文件名相同。key 由 RitsuLib 根据“模组 ID + 内容类型 + 类名”生成，因此会出现 `MOLIN_CARD_MOLIN_DEFEND` 这类双前缀，不要手动改短。
+key 由 RitsuLib 根据“模组 ID + 内容类型 + 类名”生成，因此会出现 `MOLIN_CARD_MOLIN_DEFEND` 这类双前缀，不要手动改短。本地化文件清单见 `docs/assets.md`。
 
 ## 版本约束
 

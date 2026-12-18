@@ -69,9 +69,8 @@
 | `Molin/scenes/characters/Molin_merchant.tscn` | 商店立绘 | 已使用 |
 | `Molin/scenes/characters/Molin_rest_site.tscn` | 篝火立绘 | 已使用 |
 
-## 资源约定
+## 更新规则
 
-- 图片文件名与内容类名一致，例如 `MolinCode/Cards/MolinStrike.cs` 对应 `Molin/images/cards/MolinStrike.png`。
-- 新增或替换图片后更新本文件的图片段与状态。
-- 新增本地化语言或文件后更新本文件的本地化文件段。
-- 不使用代码生成或覆盖 `Molin/` 下的原始图片与场景。
+- 新增或替换图片后，更新本文件的图片段与状态。
+- 新增本地化语言或文件后，更新本文件的本地化文件段。
+- 文件命名与目录规则见 `CONVENTIONS.md`；原始资源约束见 `ARCHITECTURE.md`。

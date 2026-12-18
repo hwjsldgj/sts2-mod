@@ -2,44 +2,31 @@
 
 ## 分层
 
-- `Molin/` — Godot 资源目录，最终打包为 PCK
-  - `images/` — 图片
-  - `localization/` — 中英文 JSON
-  - `scenes/` — 角色、能量表、商店、篝火场景
-- `MolinCode/` — C# 源码
-  - `Entry.cs` — Mod 入口、`ResPath`、`Logger`
-  - `Cards/` — 卡牌
-  - `Characters/` — 角色、卡池、遗物池、药水池
-  - `Powers/` — 能力
-  - `Relics/` — 遗物
-- `Molin.json` — 模组清单，`id` 必须与 `Entry.ModId`、资源目录名保持一致
-- `Molin.csproj` — 构建、引用校验、内容复制与 PCK 导出
+- `Molin/` — Godot 资源：图片、中英文文本、场景，最终打包进 PCK
+- `MolinCode/` — C# 源码：入口、卡牌、角色与卡池、能力、遗物
+- `Molin.json` — 模组清单，`id` 必须与 `Entry.ModId`、资源目录名一致
+- `Molin.csproj` — 引用校验、内容复制与 PCK 导出
 
 ## 初始化与注册
 
 1. 游戏加载程序集后调用 `Entry.Initialize()`。
 2. `RitsuLibFramework.EnsureGodotScriptsRegistered(assembly, Logger)` 注册 Godot C# 脚本类型，使 PCK 中的脚本能被引擎找到。
 3. `ModTypeDiscoveryHub.RegisterModAssembly(ModId, assembly)` 扫描程序集，读取自动注册特性。
-4. 卡牌、遗物、能力、角色分别通过 `[RegisterCard]`、`[RegisterRelic]`、`[RegisterPower]`、`[RegisterCharacter]` 注册；初始卡与初始遗物通过 `[RegisterCharacterStarterCard]`、`[RegisterCharacterStarterRelic]` 追加到角色。
+4. 卡牌、遗物、能力、角色通过对应 `[Register*]` 特性注册；初始卡与初始遗物通过 `[RegisterCharacterStarterCard]`、`[RegisterCharacterStarterRelic]` 追加到角色。
 
 自动注册依赖第 2、3 步同时存在；只注册 Godot 脚本或只扫描程序集都不会得到完整内容。
 
-## 内容模块
+## 内容模型
 
-- 卡牌继承 `ModCardTemplate`，注册到 `MolinCardPool`。
-- 遗物继承 `ModRelicTemplate`，注册到 `MolinRelicPool`。
-- 能力继承 `ModPowerTemplate`，不归属卡池。
-- 角色继承 `ModCharacterTemplate<MolinCardPool, MolinRelicPool, MolinPotionPool>`，组合三类池子。
-- 卡池、遗物池、药水池分别继承 `TypeListCardPoolModel`、`TypeListRelicPoolModel`、`TypeListPotionPoolModel`。
-
-具体基类、特性和钩子签名见 `API_NOTES.md`；内容清单见 `docs/features.md`。
+- 卡牌、遗物、能力、角色四类内容分别继承 `API_NOTES.md` 中的基类。
+- 角色由卡池、遗物池、药水池组合而成；具体泛型与特性见 `API_NOTES.md`。
+- 当前内容清单见 `docs/features.md`。
 
 ## 资源路径
 
 - 所有资源通过 `Entry.ResPath` 访问，值为 `res://Molin`。
 - `res://` 后的目录名必须与 `Molin.json` 的 `id` 一致。
-- 图片命名与类名一致，例如 `MolinCode/Cards/MolinStrike.cs` 使用 `Molin/images/cards/MolinStrike.png`。
-- `Molin/` 下的图片与场景是原始资源，不由 C# 代码生成或覆盖。
+- `Molin/` 下的图片与场景是原始资源，不由 C# 代码生成或覆盖；命名规则见 `CONVENTIONS.md`。
 
 ## 构建与打包管线
 
@@ -63,7 +50,6 @@ PCK 与 DLL/清单分开部署：PCK 包含 `Molin/` 资源，DLL 与 `Molin.jso
 
 ## 关键约束
 
-- 仓库内不写本机路径；只有 `local.props` 例外，且该文件不入库。
-- 编译目标为游戏 API `0.111.0` 与 RitsuLib `0.6.3`；版本不一致会导致编译失败或运行时缺少方法。
 - 自动注册只扫描当前程序集；新增内容类必须放在 `MolinCode/` 并由入口所在程序集编译。
-- 资源路径、类名、图片名和本地化 key 必须保持同一套命名，改名时需要同步代码、资源与文本。
+- 构建产物与资源必须同时更新：改类名、图片名或本地化 key 时，代码、资源与文本要同步。
+- 具体 API、版本与注册细节以 `API_NOTES.md` 为准。

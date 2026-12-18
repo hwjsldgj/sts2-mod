@@ -33,7 +33,7 @@
 
 - `Molin.csproj`：通过 `RitsuLibReferenceTarget=0.111.0` 选择 compat 版本
 - `local.props.template`：新增 `RitsuLibDir` 等本机路径说明
-- 构建前置与版本约束写入 `README.md`
+- 构建前置写入 `README.md`；版本约束见 `API_NOTES.md`
 
 ## 2026-10-02 本地化 key 保留双前缀
 

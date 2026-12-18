@@ -79,7 +79,6 @@
 
 | 改动 | 必须更新 |
 |---|---|
-| 新增卡牌、遗物、能力、角色 | `docs/features.md` 对应表 |
 | 新增或替换图片 | `docs/assets.md` 图片段 |
 | 新增本地化文件 | `docs/assets.md` 本地化文件段 |
 | 改动目录结构 | `ARCHITECTURE.md`、`README.md`、`CONVENTIONS.md` |
@@ -88,17 +87,11 @@
 | 需要留痕的决策 | `docs/decisions.md` |
 | 完成一次回归验证 | `docs/regression.md` |
 
-文档只追加或更新与改动直接相关的条目，不重写整篇，不记录未执行的测试。
+新增卡牌、遗物、能力、角色的 `docs/features.md` 与 `docs/assets.md` 更新已列在“内容交付”，不在此重复。文档只追加或更新与改动直接相关的条目，不重写整篇，不记录未执行的测试。
 
 ## 验证
 
-每次改完 C# 代码，必须运行：
-
-```powershell
-dotnet build /p:RunPckExport=false
-```
-
-输出必须包含“成功”，否则不能提交。CI 目前只执行 `dotnet restore`、JSON 校验和 csproj XML 校验，不编译 C#，因此合并前的本地编译是必要检查。
+改完 C# 代码后，按 `README.md` 的构建命令编译，输出必须包含“成功”，否则不能提交。CI 目前只执行 `dotnet restore`、JSON 校验和 csproj XML 校验，不编译 C#，因此合并前的本地编译是必要检查。
 
 ## 协作约定
 

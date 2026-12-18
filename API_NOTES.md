@@ -1,62 +1,27 @@
 # 接口速查
 
-## 常用基类（RitsuLib）
+适用于当前工程的游戏 API `0.111.0` 与 RitsuLib `0.6.3`。不确定的枚举、签名或行为，先读同类代码、查 `%USERPROFILE%\.nuget\packages\sts2.ritsulib\0.6.3\lib\net9.0\*.xml`，或反射 `sts2.dll` 确认。
 
-| 内容 | 基类 |
-|---|---|
-| 卡牌 | `ModCardTemplate` |
-| 遗物 | `ModRelicTemplate` |
-| 能力 | `ModPowerTemplate` |
-| 角色 | `ModCharacterTemplate<卡池, 遗物池, 药水池>` |
-| 卡池 | `TypeListCardPoolModel` |
-| 遗物池 | `TypeListRelicPoolModel` |
-| 药水池 | `TypeListPotionPoolModel` |
+## 基类与注册
 
-## 自动注册标签
+| 内容 | 基类 | 自动注册特性 |
+|---|---|---|
+| 卡牌 | `ModCardTemplate` | `[RegisterCard(typeof(卡池))]` |
+| 遗物 | `ModRelicTemplate` | `[RegisterRelic(typeof(遗物池))]` |
+| 能力 | `ModPowerTemplate` | `[RegisterPower]`（无参数） |
+| 角色 | `ModCharacterTemplate<卡池, 遗物池, 药水池>` | `[RegisterCharacter]` |
+| 卡池 | `TypeListCardPoolModel` | 由角色泛型参数引用 |
+| 遗物池 | `TypeListRelicPoolModel` | 由角色泛型参数引用 |
+| 药水池 | `TypeListPotionPoolModel` | 由角色泛型参数引用 |
 
-| 用途 | 标签 |
-|---|---|
-| 卡牌 | `[RegisterCard(typeof(卡池))]` |
-| 遗物 | `[RegisterRelic(typeof(遗物池))]` |
-| 能力 | `[RegisterPower]`（无参数，能力没有卡池） |
-| 角色 | `[RegisterCharacter]` |
-| 初始卡 | `[RegisterCharacterStarterCard(typeof(角色), 数量)]` |
-| 初始遗物 | `[RegisterCharacterStarterRelic(typeof(角色))]` |
-
-## 资源路径
-
-- 用 `Entry.ResPath`（值为 `res://Molin`）拼接
-- 资源目录名 = `Molin.json` 的 `id`
-
-示例：
+初始内容：
 
 ```csharp
-public override CardAssetProfile AssetProfile => new(
-    PortraitPath: $"{Entry.ResPath}/images/cards/{GetType().Name}.png");
+[RegisterCharacterStarterCard(typeof(MolinCharacter), 4)]
+[RegisterCharacterStarterRelic(typeof(MolinCharacter))]
 ```
 
-## 常用命名空间
-
-| 命名空间 | 用途 |
-|---|---|
-| `MegaCrit.Sts2.Core.Commands` | 游戏指令（伤害、格挡、抽牌） |
-| `MegaCrit.Sts2.Core.GameActions.Multiplayer` | 出牌上下文 `PlayerChoiceContext` |
-| `MegaCrit.Sts2.Core.Entities.Cards` | 卡牌实体 |
-| `MegaCrit.Sts2.Core.Entities.Characters` | 角色实体 |
-| `MegaCrit.Sts2.Core.Entities.Players` | 玩家实体 |
-| `MegaCrit.Sts2.Core.Entities.Relics` | 遗物实体 |
-| `MegaCrit.Sts2.Core.Localization.DynamicVars` | 动态数值 |
-| `MegaCrit.Sts2.Core.Modding` | Mod 初始化 |
-| `MegaCrit.Sts2.Core.Models.Cards` | 卡牌模型基类 |
-| `MegaCrit.Sts2.Core.Nodes.Combat` | 战斗节点（`NCreatureVisuals`） |
-| `MegaCrit.Sts2.Core.ValueProps` | 数值属性 `ValueProp` |
-| `MegaCrit.Sts2.Core.Logging` | 日志 |
-| `STS2RitsuLib.Interop.AutoRegistration` | 自动注册 |
-| `STS2RitsuLib.Scaffolding.Content` | 内容基类 |
-| `STS2RitsuLib.Scaffolding.Characters` | 角色基类 |
-| `STS2RitsuLib.Scaffolding.Godot` | Godot 节点工厂 |
-
-## 入口模式
+## 入口
 
 ```csharp
 [ModInitializer(nameof(Initialize))]
@@ -75,9 +40,42 @@ public partial class Entry
 }
 ```
 
-## 攻击指令（游戏 API 0.111.0）
+`EnsureGodotScriptsRegistered` 与 `RegisterModAssembly` 都必须保留：前者注册 Godot 脚本类型，后者扫描内容特性。
 
-`FromCard(卡牌, CardPlay)` 是 0.111.0 的游戏程序集 `sts2.dll` 才有的重载；编译期引用旧版 `sts2.dll` 时只传 `this` 会报 `CS1501`，编译期引用新版而运行期加载旧版时会抛 `MissingMethodException`。
+## 资源路径
+
+```csharp
+public override CardAssetProfile AssetProfile => new(
+    PortraitPath: $"{Entry.ResPath}/images/cards/{GetType().Name}.png");
+```
+
+- `Entry.ResPath` 固定为 `res://Molin`。
+- 资源目录名必须与 `Molin.json` 的 `id` 一致。
+- 图片文件按类名命名，新增内容时同步在 `docs/assets.md` 登记。
+
+## 常用命名空间
+
+| 命名空间 | 用途 |
+|---|---|
+| `MegaCrit.Sts2.Core.Commands` | 伤害、格挡、抽牌、生命值指令 |
+| `MegaCrit.Sts2.Core.GameActions.Multiplayer` | `PlayerChoiceContext` |
+| `MegaCrit.Sts2.Core.Entities.Cards` | 卡牌实体、`CardPlay` |
+| `MegaCrit.Sts2.Core.Entities.Creatures` | `Creature`、`DamageResult` |
+| `MegaCrit.Sts2.Core.Entities.Players` | `Player` |
+| `MegaCrit.Sts2.Core.Entities.Powers` | `PowerModel`、`PowerType`、`PowerStackType` |
+| `MegaCrit.Sts2.Core.Entities.Relics` | `RelicModel` |
+| `MegaCrit.Sts2.Core.Localization.DynamicVars` | 动态数值与本地化占位符 |
+| `MegaCrit.Sts2.Core.Models` | 遗物基类与模型 |
+| `MegaCrit.Sts2.Core.Nodes.Combat` | `NCreatureVisuals` |
+| `MegaCrit.Sts2.Core.ValueProps` | `ValueProp` |
+| `STS2RitsuLib.Interop.AutoRegistration` | 自动注册特性 |
+| `STS2RitsuLib.Scaffolding.Content` | 内容基类 |
+| `STS2RitsuLib.Scaffolding.Characters` | 角色基类 |
+| `STS2RitsuLib.Scaffolding.Godot` | Godot 节点工厂 |
+
+## 攻击与伤害
+
+`FromCard(卡牌, CardPlay)` 是游戏 API `0.111.0` 才有的重载；编译引用旧版 `sts2.dll` 会报 `CS1501`，编译引用新版而运行旧版会抛 `MissingMethodException`。
 
 ```csharp
 await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
@@ -86,89 +84,119 @@ await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
     .Execute(choiceContext);
 ```
 
-## 遗物钩子（游戏 API 0.111.0）
-
-遗物效果钩子来自游戏基类 `MegaCrit.Sts2.Core.Models.AbstractModel`，不是 RitsuLib。
-遗物自身通过 `RelicModel.Owner`（`Player`）取所属玩家，再用 `Owner.Creature` 取生物。
+直接造成伤害：
 
 ```csharp
-// 任何生物死亡后触发，含玩家自己，需自行判断是否敌人。
-public override async Task AfterDeath(PlayerChoiceContext choiceContext, Creature creature, bool wasRemovalPrevented, float deathAnimLength)
-
-// 任何生物可能受到伤害后触发，伤害为 0 时也会触发。
-public override async Task AfterDamageReceived(PlayerChoiceContext choiceContext, Creature target, DamageResult result, ValueProp props, Creature? dealer, CardModel? cardSource)
+await CreatureCmd.Damage(
+    choiceContext,
+    CombatState.HittableEnemies,
+    damage,
+    ValueProp.Unpowered,
+    Owner);
 ```
 
-- `Creature.IsPrimaryEnemy` / `Creature.IsSecondaryEnemy` 判断敌人（语义未在游戏内验证，改动前先在游戏里确认）
-- `DamageResult.UnblockedDamage` 为未格挡伤害，`BlockedDamage` / `TotalDamage` 同理
+`ValueProp` 的语义以游戏安装目录的 `sts2.xml` 或反射 `sts2.dll` 为准。当前工程按以下口径使用：
 
-## 生命值指令（游戏 API 0.111.0）
+| 值 | 含义 |
+|---|---|
+| `Move` | 攻击牌与敌人攻击的伤害 |
+| `Unpowered` | 遗物、药水、能力造成的伤害 |
+| `Unblockable` | 类似中毒的生命流失 |
+
+## 遗物钩子
+
+遗物钩子来自游戏基类 `AbstractModel`，不是 RitsuLib。遗物通过 `RelicModel.Owner`（`Player`）取所属玩家，再用 `Owner.Creature` 取生物。
+
+```csharp
+// 任何生物死亡后触发，包含玩家自己，需要自行判断是否为敌人。
+public override async Task AfterDeath(
+    PlayerChoiceContext choiceContext,
+    Creature creature,
+    bool wasRemovalPrevented,
+    float deathAnimLength)
+
+// 任何生物可能受到伤害后触发。
+public override async Task AfterDamageReceived(
+    PlayerChoiceContext choiceContext,
+    Creature target,
+    DamageResult result,
+    ValueProp props,
+    Creature? dealer,
+    CardModel? cardSource)
+```
+
+- `Creature.IsPrimaryEnemy` / `IsSecondaryEnemy` 用于判断敌人；具体语义尚未在游戏内逐项验证。
+- `DamageResult.UnblockedDamage` 是未格挡伤害，`BlockedDamage`、`TotalDamage` 同理。
+
+## 生命值与格挡
 
 | 方法 | 说明 |
 |---|---|
-| `CreatureCmd.GainMaxHp(Creature, decimal)` | 只提升最大生命值，不动当前生命值 |
+| `CreatureCmd.GainMaxHp(Creature, decimal)` | 只提升最大生命值，不改变当前生命值 |
 | `CreatureCmd.LoseMaxHp(PlayerChoiceContext, Creature, decimal, bool isFromCard)` | 降低最大生命值 |
 | `CreatureCmd.Heal(Creature, decimal, bool playAnim)` | 回复当前生命值 |
 | `CreatureCmd.SetCurrentHp(Creature, decimal)` | 直接设定当前生命值 |
 | `CreatureCmd.SetMaxHp(Creature, decimal)` | 直接设定最大生命值 |
 | `CreatureCmd.SetMaxAndCurrentHp(Creature, decimal)` | 同时设定最大与当前生命值 |
+| `CreatureCmd.GainBlock(Creature, DynamicVar, CardPlay)` | 获得格挡，需要传入本次出牌 |
 
-`Creature.CurrentHp` / `Creature.MaxHp` 可读当前值与上限。
+## 能力
 
-格挡同理：`CreatureCmd.GainBlock(Owner.Creature, DynamicVars.Block, cardPlay)` 需要带上 `cardPlay`。
-
-## 能力（游戏 API 0.111.0）
-
-基类 `ModPowerTemplate`，标签 `[RegisterPower]`（无参数）。
-
-`PowerModel` 有两个抽象属性必须实现，另有内部数据机制：
+基类 `ModPowerTemplate`，使用 `[RegisterPower]`。必须实现：
 
 | 成员 | 说明 |
 |---|---|
-| `public override PowerType Type` | `Buff` / `Debuff` / `None` |
-| `public override PowerStackType StackType` | `Counter`（显示层数）/ `Single` / `None` |
-| `protected override object InitInternalData()` | 返回私有数据对象，克隆时重置 |
-| `protected T GetInternalData<T>()` | 取回上面的对象 |
-| `public override PowerAssetProfile AssetProfile` | `new(IconPath, BigIconPath)` |
+| `PowerType Type` | `Buff` / `Debuff` / `None` |
+| `PowerStackType StackType` | `Counter`（显示层数）/ `Single` / `None` |
+| `PowerAssetProfile AssetProfile` | `new(IconPath, BigIconPath)` |
+| `object InitInternalData()` | 返回私有数据对象；能力克隆时重新创建 |
 
-`PowerType`、`PowerStackType` 在 `MegaCrit.Sts2.Core.Entities.Powers`；
-`PowerInstanceType` 同理（`None` / `Instanced` / `InstancedPerApplier`）。
+`GetInternalData<T>()` 取回私有数据。涉及累计状态时，不要假设重复施加一定保留或重置数据，先实测 RitsuLib 的实际调用时机。
 
-常用钩子（都来自 `AbstractModel`，签名与遗物一致）：
+常用钩子：
 
 ```csharp
-// 任何生物攻击后都会触发，需自行过滤所有者与牌型
+// 任何生物攻击后触发，需要按 Owner、CardPlay 和牌型过滤。
 public override Task AfterAttack(PlayerChoiceContext choiceContext, AttackCommand command)
-// AttackCommand.CardPlay 为 CardPlay（Card / Player / Target），Results 为 IEnumerable<List<DamageResult>>
-// 需要 await 的钩子写成 async Task，不需要的可以直接返回 Task.CompletedTask
 
-// 某一方回合结束；CombatSide 取值为 None / Player / Enemy
-public override async Task AfterSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
+// 某一方回合结束；CombatSide 为 None / Player / Enemy。
+public override async Task AfterSideTurnEnd(
+    PlayerChoiceContext choiceContext,
+    CombatSide side,
+    IEnumerable<Creature> participants)
 
-// 回合开始（每个玩家各触发一次）
-public override async Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
+// 每个玩家回合开始时各触发一次。
+public override async Task AfterPlayerTurnStart(
+    PlayerChoiceContext choiceContext,
+    Player player)
 ```
 
-层数与指令：
+常用成员与指令：
 
-| 方法 | 说明 |
+| 成员/方法 | 说明 |
 |---|---|
 | `PowerModel.Amount` | 当前层数（`int`） |
-| `PowerCmd.Decrement(PowerModel)` | 层数 -1，降到 0 时移除 |
 | `PowerModel.Owner` | 能力所在生物（`Creature`） |
-| `PowerModel.CombatState` | 当前战斗（`ICombatState`），`HittableEnemies` 是可打的敌人 |
+| `PowerModel.CombatState` | 当前战斗，`HittableEnemies` 为可攻击敌人 |
+| `PowerCmd.Decrement(PowerModel)` | 层数 -1，降到 0 时移除 |
+| `PowerCmd.ModifyAmount(...)` | 修改层数，参数为增量 |
 
-直接造成伤害用 `CreatureCmd.Damage`，不需要构造攻击指令：
+## 本地化 key
 
-```csharp
-await CreatureCmd.Damage(choiceContext, CombatState.HittableEnemies, damage, ValueProp.Unpowered, Owner);
-```
+- 卡牌：`MOLIN_CARD_<类名大写>.title` / `.description` / `.smartDescription`
+- 遗物：`MOLIN_RELIC_<类名大写>.title` / `.description` / `.flavor`
+- 能力：`MOLIN_POWER_<类名大写>.title` / `.description`
+- 角色：`MOLIN_CHARACTER_<类名大写>.<字段名>`
+- 远古对话：`<远古名>.talk.MOLIN_CHARACTER_<类名大写>.<序号>.<char|next|ancient>`
 
-`ValueProp` 的含义见游戏安装目录里的 `sts2.xml`（该文件在装游戏的机器上，仓库里没有；本机缺少时就反射 `sts2.dll` 或问 YGG-sudo）：`Unblockable` = 类似中毒的生命流失，`Unpowered` = 遗物 / 药水 / 能力造成的伤害，
-`Move` = 攻击牌与敌人攻击的伤害。
+卡牌、遗物、能力文本分别写在 `Molin/localization/<语言>/cards.json`、`relics.json`、`powers.json`；中英文文件名相同。key 由 RitsuLib 根据“模组 ID + 内容类型 + 类名”生成，因此会出现 `MOLIN_CARD_MOLIN_DEFEND` 这类双前缀，不要手动改短。
 
-能力本地化 key 是 `MOLIN_POWER_<类名大写>`，写在 `powers` 表（`Molin/localization/<语言>/powers.json`），
-常用字段 `{ENTRY}.title` / `{ENTRY}.description`。
+## 版本约束
+
+- 游戏 API：`0.111.0`
+- RitsuLib：`0.6.3`
+- 编译目标：`RitsuLibReferenceTarget=0.111.0`
+- `Molin.json` 当前 `min_game_version=0.106.0`，发布前需核实与实际编译目标的兼容范围
 
 ## 参考
 

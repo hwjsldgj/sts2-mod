@@ -174,7 +174,7 @@ key 由 RitsuLib 根据“模组 ID + 内容类型 + 类名”生成，因此会
 - 游戏 API：`0.111.0`
 - RitsuLib：`0.6.3`
 - 编译目标：`RitsuLibReferenceTarget=0.111.0`
-- `Molin.json` 当前 `min_game_version=0.106.0`，发布前需核实与实际编译目标的兼容范围
+- `Molin.json` 当前 `min_game_version=0.111.0`，与编译目标一致
 
 ## 参考
 

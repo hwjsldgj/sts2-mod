@@ -33,6 +33,8 @@
 4. 需要导出 PCK 时填写 `GodotExe`。
 5. 可选填写 `RitsuLibDeployDir`，覆盖 RitsuLib 的本机部署目录。
 
+`Sts2Dir`/`Sts2DataDir` 是必填项；仓库不提供默认 Steam 路径，未设置时构建会直接失败。本机路径只放在被忽略的 `local.props`。
+
 ### 命令
 
 ```powershell

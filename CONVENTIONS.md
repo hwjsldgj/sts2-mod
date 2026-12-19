@@ -6,13 +6,13 @@
 - 私有字段：`_camelCase`
 - 局部变量、参数：camelCase
 - 接口：`I` 前缀
-- 异步方法：`Async` 后缀
+- 异步方法：`Async` 后缀；框架重写方法保持基类签名，不受此规则约束
 - 枚举与枚举值：PascalCase；枚举值不使用匈牙利前缀
 
 ## 文件与内容命名
 
 - C# 文件名为类名，例如 `MolinCode/Cards/MolinStrike.cs` 对应 `MolinStrike`。
-- 图片文件名为类名，例如 `Molin/images/cards/MolinStrike.png`。
+- 卡牌、遗物、能力图片文件名为类名，例如 `Molin/images/cards/MolinStrike.png`；角色图标、立绘和能量球使用现有 `Molin_character_*`、`Molin_energy_*` 前缀，清单见 `docs/assets.md`。
 - 本地化 key 由 RitsuLib 自动生成，类名决定 key 的 ID 部分；不要手动缩短或改写双前缀。
 - 中英文文件使用相同文件名，分别放在 `Molin/localization/zhs/` 与 `Molin/localization/eng/`；内容变更时同时维护中英文。
 - 文件放置与目录职责见 `ARCHITECTURE.md`；资源清单见 `docs/assets.md`。
@@ -22,7 +22,7 @@
 - 文本文件使用 UTF-8，无 BOM。
 - 换行符使用 LF，文件末尾保留换行。
 - 缩进使用 4 个空格，不使用制表符。
-- 行尾不保留多余空格。
+- 行尾不保留多余空格；Markdown 硬换行由 `.editorconfig` 的 `*.md` 例外处理。
 - C# 代码遵循 `.editorconfig`；规则冲突时以 `.editorconfig` 为准。
 
 ## 依赖

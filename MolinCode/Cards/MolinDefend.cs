@@ -9,7 +9,7 @@ using STS2RitsuLib.Scaffolding.Content;
 
 namespace Molin.Cards;
 
-// 防御牌和打击一样注册到角色卡池，并作为 4 张初始卡加入角色卡组。
+// 防御牌和打击一样注册到角色卡池，并作为 5 张初始卡加入角色卡组。
 [RegisterCard(typeof(MolinCardPool))]
 [RegisterCharacterStarterCard(typeof(MolinCharacter), 5)]
 public sealed class MolinDefend : ModCardTemplate

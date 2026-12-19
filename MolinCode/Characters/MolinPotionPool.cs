@@ -5,7 +5,7 @@ namespace Molin.Characters;
 
 public sealed class MolinPotionPool : TypeListPotionPoolModel
 {
-    public override string EnergyColorName => "Molin";
+    public override string EnergyColorName => Entry.ModId;
     public override Color LabOutlineColor => MolinCharacter.ThemeColor;
 
     // 即使模板暂时没有示例药水，也先把角色药水池结构留好。

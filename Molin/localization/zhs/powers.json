@@ -4,5 +4,7 @@
   "MOLIN_POWER_MOLIN_BULLET_STRENGTH.title": "子弹（强度）",
   "MOLIN_POWER_MOLIN_BULLET_STRENGTH.description": "你造成的伤害增加，增加的点数等于本能力层数。",
   "MOLIN_POWER_MOLIN_BULLET_STACKS.title": "子弹（层数）",
-  "MOLIN_POWER_MOLIN_BULLET_STACKS.description": "每打出一张攻击牌，层数 -1。层数归 0 时，本能力与「子弹（强度）」一起被清除。"
+  "MOLIN_POWER_MOLIN_BULLET_STACKS.description": "每打出一张攻击牌，层数 -1。层数归 0 时，本能力与「子弹（强度）」一起被清除。",
+  "MOLIN_POWER_MOLIN_SYNERGY_POWER.title": "相得益彰",
+  "MOLIN_POWER_MOLIN_SYNERGY_POWER.description": "每当从武器库取出一张牌，获得子弹[blue]层数 1[/blue]。"
 }

@@ -170,6 +170,32 @@ await CreatureCmd.Damage(choiceContext, CombatState.HittableEnemies, damage, Val
 能力本地化 key 是 `MOLIN_POWER_<类名大写>`，写在 `powers` 表（`Molin/localization/<语言>/powers.json`），
 常用字段 `{ENTRY}.title` / `{ENTRY}.description`。
 
+## 卡牌牌堆（RitsuLib）
+
+自定义牌堆用 `[RegisterOwnedCardPile("STEM", ...)]` 标在程序集里的一个具体类上；该类可选实现
+`IModCardPileHandler` 接管打开行为，不实现就用框架默认的卡牌列表视图。
+
+| 属性 | 取值 |
+|---|---|
+| `Scope` | `CombatOnly` / `RunPersistent` |
+| `Style` | `TopBarDeck` / `BottomLeft` / `BottomRight` / `ExtraHand` / `Headless` |
+| `AnchorKind` | 摆放位置，`StyleDefault` 表示跟同样式牌堆自动排列 |
+| `IconPath` | 牌堆按钮图标 |
+
+本地化写在 `static_hover_tips` 表（`Molin/localization/<语言>/static_hover_tips.json`），
+key 为「限定后的牌堆 ID」加 `.title` / `.description` / `.empty`。
+
+运行时操作：
+
+| 需求 | 写法 |
+|---|---|
+| 拿 `PileType` | 遍历 `ModCardPileRegistry.GetDefinitionsSnapshot()`（**静态方法**）按 `ModId` + `Id` 匹配 |
+| 放进牌堆 | `await CardPileCmd.Add(card, pileType, CardPilePosition.Bottom, null, false)` |
+| 取回手牌 | `await CardPileCmd.Add(card, PileType.Hand, CardPilePosition.Bottom, null, false)` |
+| 读内容 | `CardPile.Get(pileType, player).Cards`（`Get` 是静态方法，返回可空） |
+
+坑：`GetDefinitionsSnapshot()` 用实例调用报 `CS0176`；`CardPile.Get` 返回可空，直接解引用报 `CS8602`。
+
 ## 参考
 
 - RitsuLib 仓库：https://github.com/BAKAOLC/STS2-RitsuLib

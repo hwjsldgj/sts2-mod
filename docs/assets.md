@@ -39,6 +39,13 @@
 | `Molin/images/powers/MolinCoin.png` | 硬币图标 |
 | `Molin/images/powers/MolinBulletStrength.png` | 子弹（强度）图标（待提供） |
 | `Molin/images/powers/MolinBulletStacks.png` | 子弹（层数）图标（待提供） |
+| `Molin/images/powers/MolinSynergyPower.png` | 相得益彰图标（待提供） |
+
+### 牌堆
+
+| 文件 | 用途 |
+|---|---|
+| `Molin/images/piles/MolinArmory.png` | 武器库牌堆图标（待提供） |
 
 ## 音频
 
@@ -53,11 +60,13 @@
 | `Molin/localization/eng/characters.json` | 英文：角色文本 |
 | `Molin/localization/eng/powers.json` | 英文：能力文本 |
 | `Molin/localization/eng/relics.json` | 英文：遗物文本 |
+| `Molin/localization/eng/static_hover_tips.json` | 英文：牌堆与通用悬浮提示 |
 | `Molin/localization/zhs/ancients.json` | 中文：远古对话 |
 | `Molin/localization/zhs/cards.json` | 中文：卡牌文本 |
 | `Molin/localization/zhs/characters.json` | 中文：角色文本 |
 | `Molin/localization/zhs/powers.json` | 中文：能力文本 |
 | `Molin/localization/zhs/relics.json` | 中文：遗物文本 |
+| `Molin/localization/zhs/static_hover_tips.json` | 中文：牌堆与通用悬浮提示 |
 
 ## 场景
 

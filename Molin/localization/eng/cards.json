@@ -10,5 +10,14 @@
   "MOLIN_CARD_CB.smartDescription": "Deal {Damage:diff()} damage. If you have Coin, set its stacks to {Power:diff()} and draw cards equal to the stacks lost.",
   "MOLIN_CARD_RELOAD.title": "Reload",
   "MOLIN_CARD_RELOAD.description": "When drawn: gain Bullet [blue]Stacks {Stacks:diff()}[/blue] and Bullet [blue]Strength {BulletStrength:diff()}[/blue].",
-  "MOLIN_CARD_RELOAD.smartDescription": "When drawn: gain Bullet [blue]Stacks {Stacks:diff()}[/blue] and Bullet [blue]Strength {BulletStrength:diff()}[/blue]."
+  "MOLIN_CARD_RELOAD.smartDescription": "When drawn: gain Bullet [blue]Stacks {Stacks:diff()}[/blue] and Bullet [blue]Strength {BulletStrength:diff()}[/blue].",
+  "MOLIN_CARD_FULL_SALVO.title": "Full Salvo",
+  "MOLIN_CARD_FULL_SALVO.description": "Consume all Bullet [blue]Stacks[/blue]. Deal [blue]{Damage:diff()}[/blue] damage once per stack consumed.",
+  "MOLIN_CARD_FULL_SALVO.smartDescription": "Consume all Bullet [blue]Stacks[/blue]. Deal [blue]{Damage:diff()}[/blue] damage once per stack consumed.",
+  "MOLIN_CARD_SYNERGY.title": "Synergy",
+  "MOLIN_CARD_SYNERGY.description": "Whenever you take a card from the Armory, gain Bullet [blue]Stacks 1[/blue].",
+  "MOLIN_CARD_SYNERGY.smartDescription": "Whenever you take a card from the Armory, gain Bullet [blue]Stacks 1[/blue].",
+  "MOLIN_CARD_RETRIEVE.title": "Retrieve",
+  "MOLIN_CARD_RETRIEVE.description": "Take a card of your choice from the Armory, then add a copy of this card into your discard pile.",
+  "MOLIN_CARD_RETRIEVE.smartDescription": "Take a card of your choice from the Armory, then add a copy of this card into your discard pile."
 }

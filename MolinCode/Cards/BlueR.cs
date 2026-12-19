@@ -13,39 +13,39 @@ namespace Molin.Cards;
 [RegisterCard(typeof(MolinCardPool))]
 public sealed class BlueR : ModCardTemplate
 {
-    private const int BaseEnergyCost = 1;
-    private const CardType CardKind = CardType.Attack;
-    private const CardRarity CardRarityValue = CardRarity.Common;
-    private const TargetType CardTarget = TargetType.AnyEnemy;
-    private const bool ShowInCardLibrary = true;
+	private const int BaseEnergyCost = 1;
+	private const CardType CardKind = CardType.Attack;
+	private const CardRarity CardRarityValue = CardRarity.Common;
+	private const TargetType CardTarget = TargetType.AnyEnemy;
+	private const bool ShowInCardLibrary = true;
 
-    public override CardAssetProfile AssetProfile => new(
-        PortraitPath: $"{Entry.ResPath}/images/cards/{GetType().Name}.png");
+	public override CardAssetProfile AssetProfile => new(
+		PortraitPath: $"{Entry.ResPath}/images/cards/{GetType().Name}.png");
 
-    protected override IEnumerable<DynamicVar> CanonicalVars =>
-    [
-        new DamageVar(4, ValueProp.Move),
-    ];
+	protected override IEnumerable<DynamicVar> CanonicalVars =>
+	[
+		new DamageVar(4, ValueProp.Move),
+	];
 
-    public BlueR() : base(BaseEnergyCost, CardKind, CardRarityValue, CardTarget, ShowInCardLibrary)
-    {
-    }
+	public BlueR() : base(BaseEnergyCost, CardKind, CardRarityValue, CardTarget, ShowInCardLibrary)
+	{
+	}
 
-    protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
-    {
-        ArgumentNullException.ThrowIfNull(cardPlay.Target);
-        for (int i = 0; i < 3; i++)
-        {
-            await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-            .FromCard(this, cardPlay)
-            .Targeting(cardPlay.Target)
-            .Execute(choiceContext);
-        }
-        
-    }
+	protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+	{
+		ArgumentNullException.ThrowIfNull(cardPlay.Target);
+		for (int i = 0; i < 3; i++)
+		{
+			await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
+			.FromCard(this, cardPlay)
+			.Targeting(cardPlay.Target)
+			.Execute(choiceContext);
+		}
+		
+	}
 
-    protected override void OnUpgrade()
-    {
-        DynamicVars.Damage.UpgradeValueBy(1);
-    }
+	protected override void OnUpgrade()
+	{
+		DynamicVars.Damage.UpgradeValueBy(1);
+	}
 }

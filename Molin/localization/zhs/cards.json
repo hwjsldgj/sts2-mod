@@ -16,5 +16,14 @@
   "MOLIN_CARD_CB.smartDescription": "造成 {Damage:diff()} 点伤害。若你拥有硬币，将其层数设为 {Power:diff()}，\n并抽取等同于减少层数的牌。",
   "MOLIN_CARD_RELOAD.title": "装填",
   "MOLIN_CARD_RELOAD.description": "抽到时：获得子弹[blue]层数 {Stacks:diff()}[/blue]、子弹[blue]强度 {BulletStrength:diff()}[/blue]。",
-  "MOLIN_CARD_RELOAD.smartDescription": "抽到时：获得子弹[blue]层数 {Stacks:diff()}[/blue]、子弹[blue]强度 {BulletStrength:diff()}[/blue]。"
+  "MOLIN_CARD_RELOAD.smartDescription": "抽到时：获得子弹[blue]层数 {Stacks:diff()}[/blue]、子弹[blue]强度 {BulletStrength:diff()}[/blue]。",
+  "MOLIN_CARD_FULL_SALVO.title": "全弹发射",
+  "MOLIN_CARD_FULL_SALVO.description": "消耗所有子弹[blue]层数[/blue]。对目标造成 [blue]{Damage:diff()}[/blue] 点伤害，造成伤害的次数等于消耗的子弹[blue]层数[/blue]。",
+  "MOLIN_CARD_FULL_SALVO.smartDescription": "消耗所有子弹[blue]层数[/blue]。对目标造成 [blue]{Damage:diff()}[/blue] 点伤害，造成伤害的次数等于消耗的子弹[blue]层数[/blue]。",
+  "MOLIN_CARD_SYNERGY.title": "相得益彰",
+  "MOLIN_CARD_SYNERGY.description": "每当从武器库取出一张牌，获得子弹[blue]层数 1[/blue]。",
+  "MOLIN_CARD_SYNERGY.smartDescription": "每当从武器库取出一张牌，获得子弹[blue]层数 1[/blue]。",
+  "MOLIN_CARD_RETRIEVE.title": "取回",
+  "MOLIN_CARD_RETRIEVE.description": "从武器库选择一张牌取回手牌，并将本牌的一张复制加入弃牌堆。",
+  "MOLIN_CARD_RETRIEVE.smartDescription": "从武器库选择一张牌取回手牌，并将本牌的一张复制加入弃牌堆。"
 }

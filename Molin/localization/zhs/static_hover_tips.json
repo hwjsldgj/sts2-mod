@@ -1,0 +1,10 @@
+{
+  "MOLIN_ARMORY.title": "武器库",
+  "MOLIN_ARMORY.description": "存放牌的地方。回合开始时可以从这里取回一张牌，回合结束时可以把一张手牌存进来。",
+  "MOLIN_ARMORY.empty": "武器库是空的。",
+  "MOLIN_CARDPILE_ARMORY.title": "武器库",
+  "MOLIN_CARDPILE_ARMORY.description": "存放牌的地方。回合开始时可以从这里取回一张牌，回合结束时可以把一张手牌存进来。",
+  "MOLIN_CARDPILE_ARMORY.empty": "武器库是空的。",
+  "MOLIN_ARMORY_SELECT_PUT": "选择一张手牌存入武器库",
+  "MOLIN_ARMORY_SELECT_TAKE": "选择一张武器库的牌取回手牌"
+}

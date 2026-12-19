@@ -4,5 +4,7 @@
   "MOLIN_POWER_MOLIN_BULLET_STRENGTH.title": "Bullet (Strength)",
   "MOLIN_POWER_MOLIN_BULLET_STRENGTH.description": "The damage you deal is increased by this power's stacks.",
   "MOLIN_POWER_MOLIN_BULLET_STACKS.title": "Bullet (Stacks)",
-  "MOLIN_POWER_MOLIN_BULLET_STACKS.description": "After you play an Attack card, lose 1 stack. When the stacks reach 0, this power and Bullet (Strength) are both removed."
+  "MOLIN_POWER_MOLIN_BULLET_STACKS.description": "After you play an Attack card, lose 1 stack. When the stacks reach 0, this power and Bullet (Strength) are both removed.",
+  "MOLIN_POWER_MOLIN_SYNERGY_POWER.title": "Synergy",
+  "MOLIN_POWER_MOLIN_SYNERGY_POWER.description": "Whenever you take a card from the Armory, gain Bullet [blue]Stacks 1[/blue]."
 }

@@ -1,0 +1,10 @@
+{
+  "MOLIN_ARMORY.title": "Armory",
+  "MOLIN_ARMORY.description": "A place to store cards. Take a card back at the start of your turn; store a card at the end of your turn.",
+  "MOLIN_ARMORY.empty": "The Armory is empty.",
+  "MOLIN_CARDPILE_ARMORY.title": "Armory",
+  "MOLIN_CARDPILE_ARMORY.description": "A place to store cards. Take a card back at the start of your turn; store a card at the end of your turn.",
+  "MOLIN_CARDPILE_ARMORY.empty": "The Armory is empty.",
+  "MOLIN_ARMORY_SELECT_PUT": "Choose a card from your hand to store into the Armory",
+  "MOLIN_ARMORY_SELECT_TAKE": "Choose a card from the Armory to take into your hand"
+}
